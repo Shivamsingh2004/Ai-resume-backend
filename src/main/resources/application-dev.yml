@@ -1,0 +1,21 @@
+spring:
+  data:
+    mongodb:
+      uri: mongodb+srv://pikashow97_db_user:Shivam@cluster0.sipdcqi.mongodb.net/resume_analyzer?retryWrites=true&w=majority&appName=Cluster0
+
+app:
+  jwt:
+    # 256-bit secure hex key for local development
+    secret: 9a4f2c8d3b7a1e5f8c6d2b4a7d9e1f3c5b8a7d6e4f2g9h1i3j5k7l9m8n0o2p4q
+    expiration-seconds: 3600       # 1 hour
+    refresh-expiration-seconds: 604800 # 7 days
+  openai:
+    api-key: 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
+    api-url: https://integrate.api.nvidia.com/v1/chat/completions
+    model: meta/llama-3.1-70b-instruct
+logging:
+  level:
+    root: INFO
+    com.resumeanalyzer: DEBUG
+    org.springframework.security: INFO
+    org.springframework.data.mongodb: INFO

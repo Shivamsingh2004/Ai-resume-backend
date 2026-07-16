@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:6.0
+    container_name: resume-analyzer-db
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: resume_analyzer
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - resume-network
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: resume-analyzer-api
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - MONGODB_URI=mongodb://mongodb:27017/resume_analyzer
+      - JWT_SECRET=9a4f2c8d3b7a1e5f8c6d2b4a7d9e1f3c5b8a7d6e4f2g9h1i3j5k7l9m8n0o2p4q
+      - JWT_EXPIRATION_SECONDS=3600
+      - JWT_REFRESH_EXPIRATION_SECONDS=604800
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-dummy-key-replace-me}
+    depends_on:
+      - mongodb
+    networks:
+      - resume-network
+
+networks:
+  resume-network:
+    driver: bridge
+
+volumes:
+  mongo_data:
